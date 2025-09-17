@@ -11,7 +11,7 @@ describe('decoration integration', () => {
 	it('applies decorations for different tag types', async () => {
 		const doc = await vscode.workspace.openTextDocument({
 			content: [
-				'const jsonData = json`{ "name": "test" }`',
+const jsonData = json`{ "name": "test" }`
 				'const htmlContent = html`<div>Hello</div>`',
 				'const sqlQuery = sql`SELECT * FROM users`',
 			].join('\n'),
@@ -55,7 +55,7 @@ describe('decoration integration', () => {
 			content: [
 				'const graphqlQuery = graphql`query { user }`',
 				'const gqlQuery = gql`query { post }`', // Should use same color as graphql
-				'const jsonData = json`{ "id": 1 }`',
+const jsonData = json`{ "id": 1 }`
 				'const ymlConfig = yml`name: test`', // Should use same color as yaml
 				'const yamlConfig = yaml`version: 1.0`',
 			].join('\n'),
@@ -81,7 +81,7 @@ describe('decoration integration', () => {
 	it('handles all supported language types', async () => {
 		const doc = await vscode.workspace.openTextDocument({
 			content: [
-				'const jsonData = json`{ "id": 1 }`',
+const jsonData = json`{ "id": 1 }`
 				'const htmlContent = html`<div>Hello</div>`',
 				'const cssStyle = css`.class { color: red; }`',
 				'const sqlQuery = sql`SELECT * FROM users`',
@@ -99,6 +99,7 @@ describe('decoration integration', () => {
 				'const markdownContent = markdown`# Hello`',
 				'const gitignoreContent = gitignore`node_modules/`',
 				'const envContent = env`API_KEY=123`',
+				'const astroCode = astro`<div>{foo}</div>`'
 			].join('\n'),
 			language: 'typescript',
 		})
@@ -111,8 +112,8 @@ describe('decoration integration', () => {
 			applyDecorations(editor, taggedRanges)
 		})
 
-		// Should have 18 ranges (one for each supported language)
-		assert.strictEqual(taggedRanges.length, 18)
+		// Should have 19 ranges (one for each supported language)
+		assert.strictEqual(taggedRanges.length, 19)
 
 		const expectedTags = [
 			'json',
@@ -133,6 +134,7 @@ describe('decoration integration', () => {
 			'markdown',
 			'gitignore',
 			'env',
+			'astro'
 		]
 		const actualTags = taggedRanges.map((r) => r.tagName)
 		assert.deepStrictEqual(actualTags, expectedTags)

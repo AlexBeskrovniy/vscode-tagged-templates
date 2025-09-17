@@ -31,12 +31,13 @@ const defaultTagToScopeMap: Record<string, string> = {
 	ignore: 'source.gitignore',
 	env: 'source.dotenv',
 	dotenv: 'source.dotenv',
+	astro: 'source.astro'
 }
 
 export function getConfiguredTagToScopeMap(): Record<string, string> {
 	const cfg = vscode.workspace.getConfiguration('taggedTemplates')
 	const user = cfg.get<Record<string, string>>('tags')
-	return user && Object.keys(user).length > 0 ? user : defaultTagToScopeMap
+	return { ...defaultTagToScopeMap, ...user }
 }
 
 export function getAllowedTags(): Set<string> {
